@@ -1,0 +1,22 @@
+import pandas as pd
+import sqlite3
+w='cricket.db'
+c=sqlite3.connect(w)
+t=pd.read_sql("""SELECT * FROM sqlite_master WHERE type='table';""",c)
+print(t)
+mi=pd.read_sql("""SELECT * FROM Crickets WHERE Team_Name=='Mumbai Indians';""",c)
+print(mi)
+dc=pd.read_sql("""SELECT * FROM Crickets WHERE Team_Name=='Delhi Capitals';""",c)
+print(dc)
+rcb=pd.read_sql("""SELECT * FROM Crickets WHERE Team_Name=='Royal Challengers Bengaluru';""",c)
+print(rcb)
+x=pd.read_sql("""SELECT Team_Name FROM Crickets;""",c)
+print(x)
+y=pd.read_sql("""SELECT Team_Name, Match_Wins FROM Crickets WHERE Match_Wins IN (4,9);""",c)
+print(y)
+z=pd.read_sql("""SELECT Team_Name FROM Crickets WHERE Team_Name LIKE '%u%';""",c)
+print(z)
+mina=pd.read_sql("""SELECT Team_Name, Match_Wins, Trophies FROM Crickets WHERE Match_Wins==Match_Wins(MIN);""",c)
+maxa=pd.read_sql("""SELECT Team_Name, Match_Wins, Trophies FROM Crickets WHERE Match_Wins==Match_Wins(MAX);""",c)
+print(mina)
+print(maxa)
